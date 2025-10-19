@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Easter Island Flights — Rapa Nui Airways</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--accent:#0ea5a4;--dark:#0f172a;--muted:#6b7280}
+    *{box-sizing:border-box}
+    body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;line-height:1.4;margin:0;color:#0f172a;background:linear-gradient(180deg,#f8fafc 0%, #ffffff 100%);} 
+    header{background:#04263b;color:#fff;padding:28px 20px;display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{background:#0ea5a4;color:#04263b;font-weight:700;padding:8px 12px;border-radius:8px}
+    nav{display:flex;gap:18px}
+    nav a{color:rgba(255,255,255,0.9);text-decoration:none;font-weight:600}
+    .container{max-width:1100px;margin:28px auto;padding:0 20px}
+
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin-bottom:28px}
+    .hero-card{padding:28px;border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,0.9),#fff);box-shadow:0 8px 30px rgba(2,6,23,0.08)}
+    .hero h1{font-size:28px;margin:0 0 8px}
+    .hero p{color:var(--muted);margin:0 0 18px}
+
+    .search{background:#fff;padding:18px;border-radius:12px;border:1px solid #e6eef0}
+    .row{display:flex;gap:10px;flex-wrap:wrap}
+    .field{flex:1;min-width:120px}
+    label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+    input,select{width:100%;padding:10px 12px;border-radius:8px;border:1px solid #d6e5e7;font-size:14px}
+    .btn{background:var(--accent);color:#04263b;padding:10px 14px;border-radius:10px;border:none;font-weight:700;cursor:pointer}
+
+    .results{margin-top:18px}
+    .flight{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:12px;border:1px solid #eef6f6;margin-bottom:10px;background:linear-gradient(180deg,#ffffff,#fbfdfd)}
+    .flight .left{display:flex;gap:12px;align-items:center}
+    .airline{width:56px;height:56px;border-radius:10px;background:#eef9f9;display:flex;align-items:center;justify-content:center;font-weight:700}
+    .price{font-size:18px;font-weight:800;color:#0b6b68}
+
+    .info-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+    .card{padding:14px;border-radius:12px;background:#fff;border:1px solid #eef6f6}
+    .card h4{margin:0 0 6px}
+    .card p{margin:0;color:var(--muted);font-size:14px}
+
+    footer{padding:20px;text-align:center;color:var(--muted);margin-top:28px}
+
+    /* modal */
+    .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,0.45);padding:20px}
+    .modal.open{display:flex}
+    .modal-card{background:#fff;padding:20px;border-radius:12px;max-width:680px;width:100%}
+
+    /* responsive */
+    @media(max-width:920px){
+      .hero{grid-template-columns:1fr}
+      .info-cards{grid-template-columns:repeat(1,1fr)}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">RAPA NUI</div>
+      <div>
+        <div style="font-weight:700">Rapa Nui Airways</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.9)">Flights to Easter Island (Isla de Pascua)</div>
+      </div>
+    </div>
+    <nav>
+      <a href="#search">Flights</a>
+      <a href="#about">About</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-card">
+        <h1>Book your trip to Easter Island</h1>
+        <p>Discover the Moai, volcanic landscapes, and Polynesian culture. Find flights, compare prices, and book — all in one lightweight page.</p>
+        <ul style="color:var(--muted);margin:12px 0 0;padding-left:18px">
+          <li>Sample round-trip fares from major hubs</li>
+          <li>Flexible date picker and filters</li>
+          <li>Sample booking flow (demo)</li>
+        </ul>
+      </div>
+
+      <aside class="search hero-card" id="search">
+        <form id="searchForm" onsubmit="return false;">
+          <div class="row">
+            <div class="field"><label>From</label><input id="from" placeholder="Your city or airport (e.g. SCL)" value="Santiago (SCL)"></div>
+            <div class="field"><label>To</label><input id="to" value="Easter Island (IPC)" readonly></div>
+          </div>
+          <div class="row" style="margin-top:10px">
+            <div class="field"><label>Departure</label><input id="dep" type="date"></div>
+            <div class="field"><label>Return (optional)</label><input id="ret" type="date"></div>
+          </div>
+          <div class="row" style="margin-top:10px">
+            <div class="field"><label>Passengers</label><select id="pax"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+            <div class="field"><label>Class</label><select id="cls"><option>Economy</option><option>Premium Economy</option><option>Business</option></select></div>
+          </div>
+          <div style="display:flex;gap:10px;margin-top:12px">
+            <button class="btn" id="searchBtn">Search flights</button>
+            <button type="button" id="flexBtn" style="background:transparent;border:1px solid var(--accent);color:var(--accent);padding:10px 14px;border-radius:10px;cursor:pointer">Flexible dates</button>
+          </div>
+        </form>
+
+        <div class="results" id="results" style="display:none">
+          <h3 style="margin:12px 0 8px">Available flights</h3>
+          <div id="flightsList"></div>
+        </div>
+
+      </aside>
+    </section>
+
+    <section id="about" class="container">
+      <h2 style="margin:6px 0">Why Easter Island?</h2>
+      <p style="color:var(--muted);max-width:780px">Easter Island (Isla de Pascua / Rapa Nui) is one of the most remote inhabited islands in the world, famous for its giant stone statues called Moai. Flights typically connect through Santiago, Chile (SCL) — this demo simulates common routing and fares so you can prototype a booking site or test UX for island travel.</p>
+
+      <div class="info-cards">
+        <div class="card"><h4>Typical routing</h4><p>Santiago (SCL) → Easter Island (IPC) — 5–6 hours including possible domestic connections.</p></div>
+        <div class="card"><h4>Best time to visit</h4><p>September to March for warmer weather and cultural events.</p></div>
+        <div class="card"><h4>Notes</h4><p>Flights are limited. Consider flexible dates and book well in advance during peak months.</p></div>
+      </div>
+    </section>
+
+    <section style="margin-top:18px">
+      <h2 id="faq">FAQ</h2>
+      <details style="margin-top:8px"><summary style="font-weight:600">How long is the flight?</summary><p style="color:var(--muted);margin:8px 0">Direct flights from Santiago are about 5.5–6 hours. Total travel time varies if you connect from other countries.</p></details>
+      <details style="margin-top:8px"><summary style="font-weight:600">Do I need a visa?</summary><p style="color:var(--muted);margin:8px 0">Visa rules depend on your nationality. This demo does not check visas — consult official sources before travel.</p></details>
+    </section>
+
+    <footer>
+      <small>Demo site — not a real airline. Built for design and prototyping.</small>
+    </footer>
+  </main>
+
+  <!-- booking modal -->
+  <div class="modal" id="modal">
+    <div class="modal-card">
+      <h3 id="modalTitle">Reserve flight</h3>
+      <p id="modalBody" style="color:var(--muted)"></p>
+      <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:12px">
+        <button id="closeModal" style="padding:8px 12px;border-radius:8px;border:1px solid #d1d5db;background:#fff">Close</button>
+        <button id="confirmBtn" class="btn">Confirm booking (demo)</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // small demo flight generator
+    const sampleFlights = [
+      {airline:'LATAM', dep:'SCL 08:30', arr:'IPC 14:00', dur:'5h 30m', price:349},
+      {airline:'SkyWay', dep:'SCL 12:10', arr:'IPC 17:40', dur:'5h 30m', price:399},
+      {airline:'AeroRapa', dep:'SCL 06:00', arr:'IPC 11:30', dur:'5h 30m', price:429}
+    ];
+
+    const resultsEl = document.getElementById('results');
+    const flightsList = document.getElementById('flightsList');
+    const searchBtn = document.getElementById('searchBtn');
+    const modal = document.getElementById('modal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalBody = document.getElementById('modalBody');
+    const closeModal = document.getElementById('closeModal');
+    const confirmBtn = document.getElementById('confirmBtn');
+
+    function renderFlights() {
+      flightsList.innerHTML = '';
+      sampleFlights.forEach((f, i) => {
+        const div = document.createElement('div');
+        div.className = 'flight';
+        div.innerHTML = `
+          <div class="left">
+            <div class="airline">${f.airline[0]}</div>
+            <div>
+              <div style="font-weight:700">${f.airline} — ${f.dep} → ${f.arr}</div>
+              <div style="color:var(--muted);font-size:13px">Duration: ${f.dur}</div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">
+            <div class="price">$${f.price}</div>
+            <div style="display:flex;gap:8px">
+              <button class="btn" onclick="openModal(${i})">Book</button>
+              <button style="padding:8px 10px;border-radius:8px;border:1px solid #e6eef0;background:transparent;cursor:pointer" onclick="viewDetails(${i})">Details</button>
+            </div>
+          </div>
+        `;
+        flightsList.appendChild(div);
+      });
+    }
+
+    function openModal(i){
+      const f = sampleFlights[i];
+      modalTitle.innerText = `Confirm booking — ${f.airline}`;
+      modalBody.innerText = `Route: ${f.dep} → ${f.arr}\nDuration: ${f.dur}\nPrice: $${f.price} (demo)`;
+      modal.classList.add('open');
+    }
+    function viewDetails(i){
+      const f = sampleFlights[i];
+      alert(`${f.airline} flight details:\n${f.dep} → ${f.arr}\nDuration: ${f.dur}\nPrice: $${f.price}`);
+    }
+
+    closeModal.addEventListener('click', ()=> modal.classList.remove('open'));
+    confirmBtn.addEventListener('click', ()=>{
+      confirmBtn.disabled = true; confirmBtn.innerText = 'Booked (demo)';
+      setTimeout(()=>{ modal.classList.remove('open'); confirmBtn.disabled=false; confirmBtn.innerText='Confirm booking (demo)'; },1200);
+    });
+
+    searchBtn.addEventListener('click', ()=>{
+      // simple validation and show results
+      const from = document.getElementById('from').value || 'SCL';
+      const dep = document.getElementById('dep').value;
+      const to = document.getElementById('to').value;
+      if(!dep){ alert('Please pick a departure date (demo).'); return; }
+      // show results (in a real site you'd call APIs)
+      resultsEl.style.display = 'block';
+      renderFlights();
+    });
+
+    // small nicety: prefill today's date for departure demo
+    (function(){
+      const today = new Date();
+      const dd = String(today.getDate()).padStart(2,'0');
+      const mm = String(today.getMonth()+1).padStart(2,'0');
+      const yyyy = today.getFullYear();
+      document.getElementById('dep').value = `${yyyy}-${mm}-${dd}`;
+    })();
+  </script>
+</body>
+</html>
